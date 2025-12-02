@@ -1,0 +1,20 @@
+[0;1;32m●[0m cron.service - Regular background program processing daemon
+     Loaded: loaded (/lib/systemd/system/cron.service; enabled; vendor preset: enabled)
+     Active: [0;1;32mactive (running)[0m since Mon 2024-09-02 02:19:48 UTC; 1 months 12 days ago
+       Docs: man:cron(8)
+   Main PID: 3363853 (cron)
+      Tasks: 1 (limit: 2338)
+     Memory: 93.6M
+     CGroup: /system.slice/cron.service
+             └─3363853 /usr/sbin/cron -f
+
+Oct 15 03:58:04 kazibufast CRON[2646448]: pam_unix(cron:session): session closed for user root
+Oct 15 03:58:04 kazibufast CRON[2646442]: pam_unix(cron:session): session closed for user root
+Oct 15 03:58:04 kazibufast CRON[2646450]: pam_unix(cron:session): session closed for user root
+Oct 15 03:58:04 kazibufast CRON[2646449]: pam_unix(cron:session): session closed for user root
+Oct 15 03:58:04 kazibufast CRON[2646446]: pam_unix(cron:session): session closed for user root
+Oct 15 03:58:04 kazibufast CRON[2646445]: pam_unix(cron:session): session closed for user root
+Oct 15 03:58:04 kazibufast CRON[2646441]: pam_unix(cron:session): session closed for user root
+Oct 15 03:58:04 kazibufast CRON[2646440]: pam_unix(cron:session): session closed for user root
+Oct 15 03:58:04 kazibufast CRON[2646444]: pam_unix(cron:session): session closed for user root
+Oct 15 03:58:04 kazibufast CRON[2646451]: pam_unix(cron:session): session closed for user root

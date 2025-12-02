@@ -1,0 +1,1 @@
+<img src="{{ asset('img/kazibufast.png') }}" style="height: 150px; width: 150px;" alt="">
