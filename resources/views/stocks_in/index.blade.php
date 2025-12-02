@@ -8,7 +8,7 @@
             <h4>List Of Stocks In ({{ $stocks->count() }})</h4>
             <div class="box_right d-flex lms_block">
                 <div class="add_button ml-10">
-                    <a href="{{ url('stocks/create') }}" class="btn_1">Add New</a>
+                    <a href="{{ url('stocks/stocks_in/create') }}" class="btn_1">Add New</a>
                 </div>
             </div> 
         </div>
@@ -27,8 +27,9 @@
             <table class="table stocks_table">
                 <thead>
                     <tr>
-                        <th scope="col">Product</th>
-                        <th scope="col">Quantity</th>
+                        <th scope="col">Products</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Quantity_change</th>
                         <th scope="col">Status</th>
                         <th scope="col">Actions</th>
                     </tr>
@@ -36,20 +37,18 @@
                 <tbody>
                     @foreach($stocks as $stock)
                     <tr>
-                        <th scope="row">{{ $stock->name }}</th>
+                        <th scope="row">{{ $stock->product->name }}</th>
                         <td>{{ ucwords($stock->type) }}</td>
-                        <td>{{ $stock->unit_cost }}</td>
-                        <td>{{ $stock->price }}</td>
+                        <td>{{ $stock->quantity_change }}</td>
+                        <td>{{ $stock->status }}</td>
                         <td>
                             <div class="btn-group dropup">
                                 <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     Action
                                 </button>
                                 <div class="dropdown-menu">
-                                    <a class="dropdown-item" href="{{ url('stocks/view', $stock->id) }}">View</a>
-                                    <a class="dropdown-item" href="{{ url('stocks/edit', $stock->id) }}">Edit</a>
-                                    <a class="dropdown-item btnResetPassword" data-id="{{ $stock->id }}" data-name="{{ $stock->name }}" data-token="{{ csrf_token() }}" href="#">Reset Password</a>
-                                    <a class="dropdown-item btnDelete" data-id="{{ $stock->id }}" data-name="{{ $stock->name }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
+                                    <a class="dropdown-item" href="{{ url('stocks/stocks_in/view', $stock->id) }}">View</a>
+                                    <a class="dropdown-item" href="{{ url('stocks/stocks_in/edit', $stock->id) }}">Edit</a>
                                 </div>
                             </div>
                         </td>

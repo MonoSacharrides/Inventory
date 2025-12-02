@@ -52,6 +52,20 @@ Route::prefix('/')->middleware(['auth', 'checkuser'])->group(function(){
         Route::post('store', [ProductController::class, 'store']);
     });
 });
+
+    Route::prefix('stocks')->group(function(){
+
+        Route::prefix('stocks_in')->group(function(){
+            Route::get('/', [InventoryTransactionController::class, 'stock_in_list'])->name('stocks.stocks_in');
+            Route::get('create', [InventoryTransactionController::class, 'create_stock_in']);
+            Route::post('store', [InventoryTransactionController::class, 'store_stock_in']);
+            Route::get('view/{id}', [InventoryTransactionController::class, 'view_stock_in']);
+            Route::get('edit/{id}', [InventoryTransactionController::class, 'edit_stock_in']);
+            Route::post('update/{id}', [InventoryTransactionController::class, 'update_stock_in']);
+
+        });
+       
+    });
     
 Route::get('/guest', [HomeController::class, 'guest']);
 require __DIR__.'/auth.php';

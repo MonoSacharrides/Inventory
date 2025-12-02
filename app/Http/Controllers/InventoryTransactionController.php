@@ -8,32 +8,48 @@ use App\Models\Product;
 
 class InventoryTransactionController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         $inventory_transactions   =   InventoryTransaction::get();
         return view('inventory_transactions.index', compact('inventory_transactions'));
     }
 
-    public function view($id){
-        $inventory_transaction    =   InventoryTransaction::find($id);
-        return view('inventory_transactions.view', compact('inventory_transaction'));
+    public function view_stock_in($id)
+    {
+        $transaction    =   InventoryTransaction::find($id);
+        return view('stocks_in.view', compact('transaction'));
     }
 
-    public function create(){
-        return view('inventory_transactions.create');
-    }
+    public function create_stock_in()
+    {
 
-    public function store(Request $request){
+        $products = Product::get();
+
+        return view('stocks_in.create', compact('products'));
+    }
+    public function store_stock_in(Request $request)
+    {
         $request->validate([
-            'sample'   => 'required',
+            'product'   => 'required',
+            'quantity'   => 'required',
+            'notes'   => 'required',
         ]);
+        $transaction = new InventoryTransaction;
+        $transaction->product_id = $request->product;
+        $transaction->quantity_change = $request->quantity;
+        $transaction->notes = $request->notes;
+        $transaction->branch_id = env('DEFAULT_BRANCH');
+        $transaction->type = 'in';
+        $transaction->status = 'pending';
 
-        $inventory_transaction    =   new InventoryTransaction;
-        $inventory_transaction->save();
-        
-        return redirect('/inventory_transactions')->withSuccess('Transaction created successfully');
+        $transaction->save();
+
+
+        return redirect('/stocks/stocks_in')->withSuccess('Transaction created successfully');
     }
 
-    public function edit($id){
+    public function edit_stock_in($id)
+    {
 
         $inventory_transaction    =   InventoryTransaction::find($id);
 
@@ -56,7 +72,8 @@ class InventoryTransactionController extends Controller
         return redirect('/stocks')->withSuccess('Transaction updated successfully');
     }
 
-    public function stock_in_list(){
+    public function stock_in_list()
+    {
         $stocks     =   InventoryTransaction::where('type', 'in')->get();
         return view('stocks_in.index', compact('stocks'));
     }
