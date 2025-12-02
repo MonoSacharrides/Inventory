@@ -55,3 +55,15 @@ Route::prefix('/')->middleware(['auth', 'checkuser'])->group(function(){
     
 Route::get('/guest', [HomeController::class, 'guest']);
 require __DIR__.'/auth.php';
+
+Route::prefix('stocks')->group(function(){
+    Route::get('/', [InventoryTransactionController::class, 'stock_out_list']);
+    Route::get('create', [InventoryTransactionController::class, 'create_stock_out']);
+    Route::get('edit/{id}', [InventoryTransactionController::class, 'edit_stock_out']);
+    Route::get('view/{id}', [InventoryTransactionController::class, 'view_stock_out']);
+    Route::get('destroy/{id}', [InventoryTransactionController::class, 'destroy']);
+    Route::post('update/{id}', [InventoryTransactionController::class, 'update']);
+    Route::post('store', [InventoryTransactionController::class, 'store_stock_out']);
+    
+
+});

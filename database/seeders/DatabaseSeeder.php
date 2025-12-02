@@ -7,6 +7,7 @@ use App\Models\DataHistory;
 use App\Models\SystemSetting;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder{
 
@@ -17,42 +18,29 @@ class DatabaseSeeder extends Seeder{
      */
     public function run()
     {
-        $branchDefaultAdminEmail = 'inv.admin@kazibufastnet.com';
+        // $branchDefaultAdminEmail = 'inv.admin@kazibufastnet.com';
 
         // Ensure branch exists
-        $branch = Branch::firstOrCreate(
-            ['name' => 'Inventory Branch'],
-        );
+        // $branch = Branch::firstOrCreate(
+        //     ['name' => 'Inventory Branch'],
+        // );
 
-        // Check if user already exists for that branch
-        $existingUser = User::where('email', $branchDefaultAdminEmail)->first();
+        // // Check if user already exists for that branch
+        // $existingUser = User::where('email', $branchDefaultAdminEmail)->first();
+        $admin = User::create([
+            'name'              => 'Joshua Salvador',
+            'username'          => 'josh07',
+            'email'             => 'josh@example.com',
+            'branch_id'         => 1,
+            'address'           => 'Bohol',
+            'mobile_number'     => '09121121sadsa',
+            'password'          =>  Hash::make('password'),
+            'user_type'         => 'admin',
+            'status'            => 'active',
+            'registration_date' => now(),
+            
+        ]);
 
-        if (!$existingUser) {
-            $admin = User::create([
-                'name'              => 'Braiel Tapdasan',
-                'username'          => 'kazibu' . User::count(),
-                'email'             => $branchDefaultAdminEmail,
-                'branch_id'         => $branch->id,
-                'address'           => 'Bohol',
-                'mobile_number'     => '09121121sadsa',
-                'password'          => \Hash::make('admin'),
-                'user_type'         => 'admin',
-                'status'            => 'active',
-                'registration_date' => now(),
-                
-            ]);
-
-            DataHistory::create([
-                'type'        => 'user',
-                'description' => 'Added or updated ' . $admin->user_type,
-                'new_data'    => json_encode($admin),
-            ]);
-
-            SystemSetting::updateOrCreate(
-                ['id' => 1], 
-                ['due_date_notification' => 5]
-            );
-        }
     }
 
 }

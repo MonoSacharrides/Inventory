@@ -43,7 +43,7 @@
     </li>
 
     <li class="">
-      <a href="{{ url('/') }}" aria-expanded="false">
+      <a href="{{ url('/stocks') }}" aria-expanded="false">
         <img src="{{ asset('img/2.svg') }}" alt="">
         <span>Stock Out</span>
       </a>
