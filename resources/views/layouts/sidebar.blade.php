@@ -36,7 +36,7 @@
     </li>   
 
     <li class="">
-      <a href="{{ url('stocks_in/index') }}" aria-expanded="false">
+      <a href="{{ route('stocks.stocks_in') }}" aria-expanded="false">
         <img src="{{ asset('img/2.svg') }}" alt="">
         <span>Stock In</span>
       </a>
